@@ -4,12 +4,12 @@
 \alias{create_filter_vec}
 \title{Worker function to create filtering vector}
 \usage{
-create_filter_vec(object, slt = c("ani", "dep", "det", "tag", "obs"), checks)
+create_filter_vec(object, slot = c("ani", "dep", "det", "tag", "obs"), checks)
 }
 \arguments{
 \item{object}{an ATO}
 
-\item{slt}{the ATO slot to filter}
+\item{slot}{the ATO slot to filter}
 
 \item{checks}{a list of column names and respective values to filter with}
 }

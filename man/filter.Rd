@@ -6,7 +6,7 @@
 \usage{
 filter(
   object,
-  slt = c("ani", "dep", "det", "tag", "obs"),
+  slot = c("ani", "dep", "det", "tag", "obs"),
   ...,
   hard = FALSE,
   silent = FALSE
@@ -15,7 +15,7 @@ filter(
 \arguments{
 \item{object}{an \code{\link[ATO]{ATO}}}
 
-\item{slt}{The slot to be filtered.}
+\item{slot}{The slot to be filtered.}
 
 \item{...}{named arguments to filter for. The argument's name must match
 one of the column names in the animals slot. If only one value is provided,

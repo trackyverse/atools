@@ -6,7 +6,7 @@
 #'   data is filtered by exact match. If two values are provided for continuous
 #'   variables, data is filtered within the interval provided. If three or more
 #'   values are provided, data is filtered by exact match.
-#' @param slt The slot to be filtered.
+#' @param slot The slot to be filtered.
 #' @param hard If false (the default), animal rows are flagged as invalid
 #'   through the valid column, but kept in the dataset. Switch to true to drop
 #'   the tags that do not fit the filtering criteria (useful to improve
@@ -19,26 +19,26 @@
 #'
 filter <- function(
   object,
-  slt = c("ani", "dep", "det", "tag", "obs"),
+  slot = c("ani", "dep", "det", "tag", "obs"),
   ...,
   hard = FALSE,
   silent = FALSE
 ) {
-  slt <- match.arg(slt)
+  slot <- match.arg(slot)
   is_ato(object)
-  has(object, slt, error = TRUE)
+  has(object, slot, error = TRUE)
 
   checks <- list(...)
   if (length(checks) == 0) {
     stop("No filtering arguments provided.", call. = FALSE)
   }
 
-  filter_vec <- create_filter_vec(object, slt, checks)
+  filter_vec <- create_filter_vec(object, slot, checks)
   object <- .apply_filter(
     object,
     filter_vec,
     exclude = FALSE,
-    slt = slt,
+    slot = slot,
     hard = hard
   )
 
@@ -51,7 +51,7 @@ filter <- function(
 #' Worker function to create filtering vector
 #'
 #' @param object an ATO
-#' @param slt the ATO slot to filter
+#' @param slot the ATO slot to filter
 #' @param checks a list of column names and respective values to filter with
 #'
 #' @return a logical vector
@@ -60,11 +60,11 @@ filter <- function(
 #'
 create_filter_vec <- function(
   object,
-  slt = c("ani", "dep", "det", "tag", "obs"),
+  slot = c("ani", "dep", "det", "tag", "obs"),
   checks
 ) {
   longslot <- switch(
-    slt,
+    slot,
     ani = "animals",
     dep = "deployments",
     det = "detections",
@@ -74,18 +74,18 @@ create_filter_vec <- function(
 
   # use data.table for fast processing
   if (table_type(object) == "data.table") {
-    checker <- slot(object, slt)
+    checker <- slot(object, slot)
   } else {
-    checker <- data.table::as.data.table(slot(object, slt))
+    checker <- data.table::as.data.table(slot(object, slot))
   }
   # check that filtering requests are appropriate
   for (i in names(checks)) {
-    if (!(i %in% colnames(slot(object, slt)))) {
+    if (!(i %in% colnames(slot(object, slot)))) {
       warning(
         "Variable ",
         i,
         " not found in @",
-        slt,
+        slot,
         ". Skipping.",
         immediate. = TRUE,
         call. = FALSE
@@ -108,7 +108,7 @@ create_filter_vec <- function(
     }
   }
   if (length(checks) == 0) {
-    stop("None of the requested variables exist in @", slt, ".", call. = FALSE)
+    stop("None of the requested variables exist in @", slot, ".", call. = FALSE)
   }
   # for each requested variable, check which rows would be kept
   eval_cols <- c()
@@ -155,7 +155,7 @@ create_filter_vec <- function(
   # clean up if using data.table
   if (table_type(object) == "data.table") {
     for (i in names(checks)) {
-      if ((i %in% colnames(slot(object, slt)))) {
+      if ((i %in% colnames(slot(object, slot)))) {
         to_run <- paste0("checker[, filter_check_", i, " := NULL]")
       }
       eval(parse(text = to_run))
@@ -172,7 +172,7 @@ create_filter_vec <- function(
 #' @param filter_vec a logical vector, normally created by
 #'   \code{\link{create_filter_vec}}.
 #' @param exclude FALSE to filter by filter_vec, TRUE to exclude by filter_vec.
-#' @param slt the ATO slot to filter
+#' @param slot the ATO slot to filter
 #' @param hard Should the filtering mark rows as invalid (FALSE) or remove them
 #'   altogether (TRUE)
 #'
@@ -184,11 +184,11 @@ create_filter_vec <- function(
   object,
   filter_vec,
   exclude,
-  slt = c("ani", "dep", "det", "tag", "obs"),
+  slot = c("ani", "dep", "det", "tag", "obs"),
   hard = FALSE
 ) {
   longslot <- switch(
-    slt,
+    slot,
     ani = "animals",
     dep = "deployments",
     det = "detections",
@@ -209,9 +209,9 @@ create_filter_vec <- function(
       message("M: All ", longslot, " match the filtering criteria.")
     }
   } else {
-    old_total <- nrow(slot(object, slt))
+    old_total <- nrow(slot(object, slot))
     if (hard) {
-      filtered <- slot(object, slt)[filter_vec, ]
+      filtered <- slot(object, slot)[filter_vec, ]
       new_total <- sum(abs(exclude - filter_vec))
       message(
         ifelse(exclude, "M: Removed ", "M: Subset "),
@@ -223,29 +223,29 @@ create_filter_vec <- function(
         "%)."
       )
       # using set is an easy way to trigger the match checks again
-      if (slt == "ani") {
+      if (slot == "ani") {
         object <- ATO::set_ani(object, filtered, silent = TRUE)
       }
-      if (slt == "dep") {
+      if (slot == "dep") {
         object <- ATO::set_dep(object, filtered, silent = TRUE)
       }
-      if (slt == "det") {
+      if (slot == "det") {
         object <- ATO::set_det(object, filtered, silent = TRUE)
       }
-      if (slt == "tag") {
+      if (slot == "tag") {
         object <- ATO::set_tag(object, filtered, silent = TRUE)
       }
-      if (slt == "obs") {
+      if (slot == "obs") {
         object <- ATO::set_obs(object, filtered, silent = TRUE)
       }
       rm(filtered)
     } else {
       if (exclude) {
-        new_total <- sum(slot(object, slt)$valid & !filter_vec)
+        new_total <- sum(slot(object, slot)$valid & !filter_vec)
       } else {
-        new_total <- sum(slot(object, slt)$valid & filter_vec)
+        new_total <- sum(slot(object, slot)$valid & filter_vec)
       }
-      slot(object, slt)$valid[!filter_vec] <- FALSE
+      slot(object, slot)$valid[!filter_vec] <- FALSE
 
       message(
         ifelse(exclude, "M: Rendered ", "M: "),
@@ -297,7 +297,7 @@ filter_ping_dev <- function(object, bands, grace, hard = FALSE) {
       object,
       checker$valid,
       exclude = FALSE,
-      slt = "det",
+      slot = "det",
       hard = hard
     )
   }

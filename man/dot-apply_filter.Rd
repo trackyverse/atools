@@ -8,7 +8,7 @@
   object,
   filter_vec,
   exclude,
-  slt = c("ani", "dep", "det", "tag", "obs"),
+  slot = c("ani", "dep", "det", "tag", "obs"),
   hard = FALSE
 )
 }
@@ -20,7 +20,7 @@
 
 \item{exclude}{FALSE to filter by filter_vec, TRUE to exclude by filter_vec.}
 
-\item{slt}{the ATO slot to filter}
+\item{slot}{the ATO slot to filter}
 
 \item{hard}{Should the filtering mark rows as invalid (FALSE) or remove them
 altogether (TRUE)}
