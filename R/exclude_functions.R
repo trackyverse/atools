@@ -12,7 +12,7 @@
 #' @param slt The slot to be filtered.
 #' @param hard If false (the default), animal rows are flagged as invalid
 #'   through the valid column, but kept in the dataset. Switch to true to drop
-#'   the rows that do not fit the filtering criteria (useful to improve 
+#'   the rows that do not fit the filtering criteria (useful to improve
 #'   performance when handling very large datasets).
 #' @param silent Logical: Supress summary messages
 #'
@@ -20,8 +20,13 @@
 #'
 #' @export
 #'
-exclude <- function(object, slt = c("ani", "dep", "det", "tag", "obs"),
-                    ..., hard = FALSE, silent = FALSE) {
+exclude <- function(
+  object,
+  slt = c("ani", "dep", "det", "tag", "obs"),
+  ...,
+  hard = FALSE,
+  silent = FALSE
+) {
   slt <- match.arg(slt)
   is_ato(object)
   has(object, slt, error = TRUE)
@@ -32,8 +37,13 @@ exclude <- function(object, slt = c("ani", "dep", "det", "tag", "obs"),
     eval(parse(text = to_run))
   } else {
     filter_vec <- create_filter_vec(object, slt = slt, checks = checks)
-    object <- .apply_filter(object, filter_vec, exclude = TRUE,
-                            slt = slt, hard = hard)
+    object <- .apply_filter(
+      object,
+      filter_vec,
+      exclude = TRUE,
+      slt = slt,
+      hard = hard
+    )
   }
 
   if (getOption("ATO_match_immediate", default = TRUE)) {
@@ -49,7 +59,7 @@ exclude <- function(object, slt = c("ani", "dep", "det", "tag", "obs"),
 #'   the invalid column, but kept in the dataset. Switch to true to completely
 #'   remove the detections from the dataset (useful to improve performance when
 #'   handling very large datasets).
-#' 
+#'
 #' @return the updated ATO
 #'
 #' @export
@@ -58,9 +68,7 @@ exclude_orphan_dets <- function(object, hard = FALSE) {
   is_ato(object)
   has(object, "det", error = TRUE)
 
-  object <- exclude(object, "det", dep_match = NA,
-                    hard = hard)
+  object <- exclude(object, "det", dep_match = NA, hard = hard)
 
   return(object)
 }
-
