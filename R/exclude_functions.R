@@ -28,8 +28,8 @@ exclude <- function(
   silent = FALSE
 ) {
   slot <- match.arg(slot)
-  is_ato(object)
-  has(object, slot, error = TRUE)
+  ATO::is_ato(object)
+  ATO::has(object, slot, error = TRUE)
 
   checks <- list(...)
   if (length(checks) == 0) {
@@ -47,7 +47,7 @@ exclude <- function(
   }
 
   if (getOption("ATO_match_immediate", default = TRUE)) {
-    object <- match_update(object, silent = TRUE)
+    object <- ATO::match_update(object, silent = TRUE)
   }
   return(object)
 }
@@ -65,8 +65,8 @@ exclude <- function(
 #' @export
 #'
 exclude_orphan_dets <- function(object, hard = FALSE) {
-  is_ato(object)
-  has(object, "det", error = TRUE)
+  ATO::is_ato(object)
+  ATO::has(object, "det", error = TRUE)
 
   object <- exclude(object, "det", dep_match = NA, hard = hard)
 
