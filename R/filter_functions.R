@@ -56,8 +56,17 @@ filter <- function(
 #'
 #' @return a logical vector
 #'
-#' @export
+#' @examples
+#' create_filter_vec(
+#'  example_ato,
+#'  slot = "ani",
+#'  checks = list(
+#'     n_det = c(32, 54)
+#'    )
+#' )
 #'
+#' @export
+
 create_filter_vec <- function(
   object,
   slot = c("ani", "dep", "det", "tag", "obs"),

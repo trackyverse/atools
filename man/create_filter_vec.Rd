@@ -19,3 +19,13 @@ a logical vector
 \description{
 Worker function to create filtering vector
 }
+\examples{
+create_filter_vec(
+ example_ato,
+ slot = "ani",
+ checks = list(
+    n_det = c(32, 54)
+   )
+)
+
+}
