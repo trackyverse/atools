@@ -1,4 +1,4 @@
-# Tools to manipulate ATO <img src="man/figures/atools_logo_150.png" align="right" width="120" />
+# atools: Tools to manipulate ATO <img src="man/figures/atools_logo_150.png" align="right" width="120" />
 
 <!-- badges: start -->
 [![R-CMD-check](https://github.com/trackyverse/atools/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/trackyverse/atools/actions/workflows/R-CMD-check.yaml)
@@ -6,8 +6,17 @@
 <!-- badges: end -->
 
 
-This repository is a fastly evolving work in progress.
+`{atools}` extends the package [{ATO}](https://github.com/trackyverse/ATO) by providing access additonal tools to manipulate an ATO object and and functionality to [{data.table}](https://r-datatable.com/) for ATO objects. To understand the stucuture of an ATO object see the [ATO Dictionary (google sheets)](https://docs.google.com/spreadsheets/d/1YKL4qaIcM70KUY9LssGDrd0aKtEecHlCv1XotF2EJfY/edit?usp=sharing). 
 
-[ATO repository](https://github.com/trackyverse/ATO)
+# Installation
 
-[ATO Dictionary (google sheets)](https://docs.google.com/spreadsheets/d/1YKL4qaIcM70KUY9LssGDrd0aKtEecHlCv1XotF2EJfY/edit?usp=sharing)
+You can install `{atools}` using the following: 
+
+```r
+install.packages('atools', repos = c('https://trackyverse.r-universe.dev', 'https://cloud.r-project.org'))
+```
+
+# Uses 
+
+`{atools}` extends [{ATO}](https://github.com/trackyverse/ATO) by providing tools to work with ATO objects and [{data.table}](https://r-datatable.com/). To see some examples of how to use `{atools}` see the following vignettes: 
+
