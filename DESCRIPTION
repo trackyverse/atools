@@ -1,24 +1,30 @@
 Package: atools
 Title: Tools to Manipulate ATO
 Version: 0.0.0.9001
-Authors@R: c(person("Hugo", "Flávio", role = c("aut", "cre"), email = "hflavio@dal.ca"))
+Authors@R: c(person("Hugo", "Flávio", role = c("aut", "cre"), email = "hflavio@dal.ca", 
+             comment = c(ORCID = "0000-0002-5174-1197")),
+             person("Michael", "O'Brien", email = "mike@obrien.page", role = "aut",
+            comment = c(ORCID = "0000-0003-1420-6395")),
+            person("Benjamin L.", "Hlina", email = "benjamin.hlina@gmail.com", role = "aut",
+            comment = c(ORCID = "0000-0002-4178-4900")))
 Description: Provides tools to manipulate ATO objects. Includes functions for filtering, excluding, and additional calculations.
-License: GPL-3
+License: AGPL (>= 3)
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.3
 Language: en-GB
 Depends: R (>= 4.0.0)
 Imports:
     ATO,
-    stats,
     data.table,
-    utils,
-    methods
+    methods,
+    stats,
+    utils
 Remotes:
     trackyverse/ATO
 Suggests:
-    testthat
+    testthat (>= 3.0.0)
 URL: https://github.com/trackyverse/atools, http://atools.trackyverse.org
 BugReports: https://github.com/trackyverse/atools/issues
+Config/roxygen2/version: 8.0.0
+Config/testthat/edition: 3
