@@ -166,3 +166,47 @@ test_that("create_filter_vec() properly filters when given NA", {
     rep(FALSE, nrow(example_ato@ani))
   )
 })
+
+# ----- end test for create_filter_vec() ------
+# ----- start test for .apply_filter() ------
+
+test_that(".apply_filter() applies filter and provides message when exclude = TRUE", {
+  tv <- create_filter_vec(
+    example_ato,
+    slot = "ani",
+    checks = list(
+      n_det = c(32, 54)
+    )
+  )
+
+  expect_message(
+    .apply_filter(
+      object = example_ato,
+      filter_vec = tv,
+      exclude = TRUE,
+      slot = "ani"
+    ),
+    "M: Rendered 3 animals (5%) invalid.",
+    fixed = TRUE
+  )
+})
+test_that(".apply_filter() applies filter and provides message when exclude = FALSE", {
+  tv <- create_filter_vec(
+    example_ato,
+    slot = "ani",
+    checks = list(
+      n_det = c(32, 54)
+    )
+  )
+
+  expect_message(
+    .apply_filter(
+      object = example_ato,
+      filter_vec = tv,
+      exclude = FALSE,
+      slot = "ani"
+    ),
+    "M: 3 animals (5%) remain valid.",
+    fixed = TRUE
+  )
+})
