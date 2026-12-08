@@ -25,8 +25,8 @@ filter <- function(
   silent = FALSE
 ) {
   slot <- match.arg(slot)
-  is_ato(object)
-  has(object, slot, error = TRUE)
+  ATO::is_ato(object)
+  ATO::has(object, slot, error = TRUE)
 
   checks <- list(...)
   if (length(checks) == 0) {
@@ -43,7 +43,7 @@ filter <- function(
   )
 
   if (getOption("ATO_match_immediate", default = TRUE)) {
-    object <- match_update(object, silent = TRUE)
+    object <- ATO::match_update(object, silent = TRUE)
   }
   return(object)
 }
@@ -73,7 +73,7 @@ create_filter_vec <- function(
   )
 
   # use data.table for fast processing
-  if (table_type(object) == "data.table") {
+  if (ATO::table_type(object) == "data.table") {
     checker <- slot(object, slot)
   } else {
     checker <- data.table::as.data.table(slot(object, slot))
