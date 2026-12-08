@@ -12,7 +12,11 @@
   while (round(value, dec) == 0 & dec < max) {
     dec <- dec + 1
   }
-  return(round(value, dec))
+  output <- round(value, dec)
+  if (output == 0) {
+    output <- paste0("<0.", paste0(rep(0, max - 1), collapse = ""), "1")
+  }
+  return(output)
 }
 
 #' Concatenate vectors with commas
