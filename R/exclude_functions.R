@@ -9,7 +9,7 @@
 #'   variables, data is filtered within the interval provided. If three or more
 #'   values are provided, data is filtered by exact match. If no arguments
 #'   are provided, the entire slot is removed.
-#' @param slt The slot to be filtered.
+#' @param slot The slot to be filtered.
 #' @param hard If false (the default), animal rows are flagged as invalid
 #'   through the valid column, but kept in the dataset. Switch to true to drop
 #'   the rows that do not fit the filtering criteria (useful to improve
@@ -22,26 +22,26 @@
 #'
 exclude <- function(
   object,
-  slt = c("ani", "dep", "det", "tag", "obs"),
+  slot = c("ani", "dep", "det", "tag", "obs"),
   ...,
   hard = FALSE,
   silent = FALSE
 ) {
-  slt <- match.arg(slt)
+  slot <- match.arg(slot)
   is_ato(object)
-  has(object, slt, error = TRUE)
+  has(object, slot, error = TRUE)
 
   checks <- list(...)
   if (length(checks) == 0) {
-    to_run <- paste0("object@", slt, " <- ATO::.ATO_", slt)
+    to_run <- paste0("object@", slot, " <- ATO::.ATO_", slot)
     eval(parse(text = to_run))
   } else {
-    filter_vec <- create_filter_vec(object, slt = slt, checks = checks)
+    filter_vec <- create_filter_vec(object, slot = slot, checks = checks)
     object <- .apply_filter(
       object,
       filter_vec,
       exclude = TRUE,
-      slt = slt,
+      slot = slot,
       hard = hard
     )
   }
