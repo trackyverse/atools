@@ -6,14 +6,15 @@
 <!-- badges: end -->
 
 
-`{atools}` extends the package [{ATO}](https://github.com/trackyverse/ATO) by providing access additonal tools to manipulate an ATO object and and functionality to [{data.table}](https://r-datatable.com/) for ATO objects. To understand the stucuture of an ATO object see the [ATO Dictionary (google sheets)](https://docs.google.com/spreadsheets/d/1YKL4qaIcM70KUY9LssGDrd0aKtEecHlCv1XotF2EJfY/edit?usp=sharing). 
+`{atools}` extends the package [{ATO}](https://github.com/trackyverse/ATO) by providing access to additonal tools that allow the manipulation of an ATO object and provides further functionality using [{data.table}](https://r-datatable.com/). To understand the stucuture of an ATO object see the [ATO Dictionary (google sheets)](https://docs.google.com/spreadsheets/d/1YKL4qaIcM70KUY9LssGDrd0aKtEecHlCv1XotF2EJfY/edit?usp=sharing). 
 
 # Installation
 
 You can install `{atools}` using the following: 
 
 ```r
-install.packages('atools', repos = c('https://trackyverse.r-universe.dev', 'https://cloud.r-project.org'))
+install.packages('atools', 
+    repos = c('https://trackyverse.r-universe.dev', 'https://cloud.r-project.org'))
 ```
 
 # Uses 
