@@ -5,19 +5,21 @@
 #'
 #' @format An S4 object with 8 slots:
 #' \describe{
-#'   \item{ani}{Information about tagged animals. See \code{\link{make_ani}}}
-#'   \item{dep}{Information about deployments. See \code{\link{make_dep}}}
-#'   \item{det}{Information about detections. See \code{\link{make_det}}}
-#'   \item{obs}{Information about observations. See \code{\link{make_obs}}}
-#'   \item{tag}{Information about tags. See \code{\link{make_tag}}}
+#'   \item{ani}{Information about tagged animals.}
+#'   \item{dep}{Information about deployments.}
+#'   \item{det}{Information about detections.}
+#'   \item{obs}{Information about observations.}
+#'   \item{tag}{Information about tags.}
 #'   \item{pkg}{Reserved for other packages of the trackyverse}
-#'   \item{log}{Log of actions. See \code{\link{log_event}}}
+#'   \item{log}{Log of actions.}
 #' }
 #' @source The data in the example is the same as provided by the package actel,
 #'  and was collected by the author
 #'
 #' @name example_ato
 #'
+#' @seealso [ATO::make_ani()], [ATO::make_dep()], [ATO::make_det()],
+#' [ATO::make_obs()], and [ATO::make_tag()]
 #' @keywords internal
 #'
 'example_ato'

@@ -7,13 +7,13 @@
 \format{
 An S4 object with 8 slots:
 \describe{
-\item{ani}{Information about tagged animals. See \code{\link{make_ani}}}
-\item{dep}{Information about deployments. See \code{\link{make_dep}}}
-\item{det}{Information about detections. See \code{\link{make_det}}}
-\item{obs}{Information about observations. See \code{\link{make_obs}}}
-\item{tag}{Information about tags. See \code{\link{make_tag}}}
+\item{ani}{Information about tagged animals.}
+\item{dep}{Information about deployments.}
+\item{det}{Information about detections.}
+\item{obs}{Information about observations.}
+\item{tag}{Information about tags.}
 \item{pkg}{Reserved for other packages of the trackyverse}
-\item{log}{Log of actions. See \code{\link{log_event}}}
+\item{log}{Log of actions.}
 }
 }
 \source{
@@ -26,5 +26,9 @@ example_ato
 \description{
 The ATO package comes with a small example ATO object to allow for quick
 exploration of the object structure
+}
+\seealso{
+\code{\link[ATO:make_ani]{ATO::make_ani()}}, \code{\link[ATO:make_dep]{ATO::make_dep()}}, \code{\link[ATO:make_det]{ATO::make_det()}},
+\code{\link[ATO:make_obs]{ATO::make_obs()}}, and \code{\link[ATO:make_tag]{ATO::make_tag()}}
 }
 \keyword{internal}
