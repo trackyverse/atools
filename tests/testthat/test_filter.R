@@ -350,3 +350,241 @@ test_that(".apply_filter() returns message for @tag when exclude = FALSE and not
     fixed = TRUE
   )
 })
+# ----- end test test for .apply_filter() ------
+# ----- start test test for filter_ping_dev() ------
+# ----- end test test for filter_ping_dev() ------
+# ----- start test test for filter_targeted() ------
+
+test_that("filter_targeted() errors when @tag and @dep fail to be present", {
+  x <- init_ato()
+
+  expect_error(
+    filter_targeted(x),
+    "Both the tag and the dep slotes are empty. Can't filter.",
+    fixed = TRUE
+  )
+})
+
+test_that("filter_targeted() messages when filter transmitters in @tag and @dep", {
+  expect_message(
+    filter_targeted(example_ato),
+    "M: All detections match the filtering criteria.",
+    fixed = TRUE
+  )
+  expect_message(
+    filter_targeted(example_ato),
+    "M: No observations to filter.",
+    fixed = TRUE
+  )
+})
+
+test_that("filter_targeted() filters properly for @det", {
+  x <- init_ato(
+    ani = get_ani(example_ato)[1:10, ],
+    tag = get_tag(example_ato)[1:5, ],
+    dep = get_dep(example_ato)[1:10, ],
+    det = get_det(example_ato)[1:10, ]
+  )
+
+  test_ato <- filter_targeted(x)
+
+  test_ato2 <- filter(
+    x,
+    slot = "det",
+    transmitter = c(x@tag$transmitter, x@dep$transmitter)
+  )
+
+  expect_equal(
+    test_ato,
+    test_ato2
+  )
+})
+
+test_that("filter_targeted() messages properly for @det", {
+  x <- init_ato(
+    ani = get_ani(example_ato)[1:10, ],
+    tag = get_tag(example_ato)[1:5, ],
+    dep = get_dep(example_ato)[1:10, ]
+  )
+  expect_message(
+    filter_targeted(x),
+    "M: No detections to filter.",
+    fixed = TRUE
+  )
+})
+
+
+test_that("filter_targeted() filters properly for @obs", {
+  ob <- make_obs(
+    datetime = example_ato@det$datetime[1:10],
+    transmitter = example_ato@tag$transmitter[1:10],
+    animal = example_ato@tag$animal[1:10],
+    terminal = rep(FALSE, 10),
+    tz = "Europe/Copenhagen"
+  )
+
+  x <- init_ato(
+    ani = get_ani(example_ato)[1:10, ],
+    tag = get_tag(example_ato)[1:5, ],
+    dep = get_dep(example_ato)[1:10, ],
+    obs = ob
+  )
+
+  test_ato <- filter_targeted(x)
+
+  test_ato2 <- filter(
+    x,
+    slot = "obs",
+    transmitter = c(x@tag$transmitter, x@dep$transmitter)
+  )
+
+  expect_equal(
+    test_ato,
+    test_ato2
+  )
+})
+
+
+# ----- end test test for filter_targeted() ------
+# ----- start test test for filter_datetime() ------
+
+test_that("filter_date_time() filters properly when ato has @det ", {
+  test_ato <- filter_datetime(
+    example_ato,
+    from = "2018-04-21 09:00:00",
+    to = "2018-04-23 09:00:00"
+  )
+
+  test_ato2 <- filter(
+    example_ato,
+    slot = "det",
+    datetime = c(
+      as.POSIXct("2018-04-21 09:00:00", tz = "Europe/Copenhagen"),
+      as.POSIXct("2018-04-23 09:00:00", tz = "Europe/Copenhagen")
+    )
+  )
+  expect_equal(
+    test_ato,
+    test_ato2
+  )
+})
+
+
+test_that("filter_date_time() filters properly when ato has @obs", {
+  x <- make_obs(
+    datetime = seq.POSIXt(
+      as.POSIXct("2026-11-25 09:00:00", tz = "Europe/Copenhagen"),
+      as.POSIXct("2026-12-10 09:00:00", tz = "Europe/Copenhagen"),
+      length.out = 10
+    ),
+    transmitter = c(paste0(LETTERS[1:5], "-", 1:5), rep(NA, 5)),
+    animal = c(rep(NA, 5), letters[6:10]),
+    terminal = rep(FALSE, 10),
+    tz = "Europe/Copenhagen"
+  )
+
+  test_ato <- init_ato(
+    obs = x
+  )
+
+  test_ato_filter <- filter_datetime(
+    test_ato,
+    from = "2026-11-30 09:00:00",
+    to = "2026-12-02 09:00:00"
+  )
+
+  test_ato2 <- filter(
+    test_ato,
+    slot = "obs",
+    datetime = c(
+      as.POSIXct("2026-11-30 09:00:00", tz = "Europe/Copenhagen"),
+      as.POSIXct("2026-12-02 09:00:00", tz = "Europe/Copenhagen")
+    )
+  )
+  expect_equal(
+    test_ato_filter,
+    test_ato2
+  )
+
+  expect_message(
+    filter_datetime(
+      test_ato,
+      from = "2026-11-30 09:00:00",
+      to = "2026-12-02 09:00:00"
+    ),
+    "M: No detections to filter.",
+    fixed = TRUE
+  )
+  expect_message(
+    filter_datetime(
+      test_ato,
+      from = "2026-11-30 09:00:00",
+      to = "2026-12-02 09:00:00"
+    ),
+    "M: 2 observations (20%) remain valid.",
+    fixed = TRUE
+  )
+})
+
+
+test_that("filter_date_time() messages when filtering properly", {
+  expect_message(
+    filter_datetime(
+      example_ato,
+      from = "2018-04-21 09:00:00",
+      to = "2018-04-23 09:00:00",
+    ),
+    "M: 2651 detections (18.23%) remain valid.",
+    fixed = TRUE
+  )
+  expect_message(
+    filter_datetime(
+      example_ato,
+      from = "2018-04-21 09:00:00",
+      to = "2018-04-23 09:00:00",
+    ),
+    "M: No observations to filter.",
+    fixed = TRUE
+  )
+})
+
+
+test_that("filter_date_time() messages when no obs present", {
+  test_ato <- init_ato(
+    ani = get_ani(example_ato)[1:10, ]
+  )
+  expect_message(
+    filter_datetime(
+      test_ato,
+      from = "2018-04-21 09:00:00",
+      to = "2018-04-23 09:00:00",
+    ),
+    "M: No detections to filter.",
+    fixed = TRUE
+  )
+})
+# ----- end test test for filter_datetime() ------
+# ----- start test test for filter_reset() ------
+test_that("filter_reset() errors if not an ATO object", {
+  expect_error(
+    filter_reset(
+      object = data.frame(a = 1:10)
+    ),
+    "input is not an ATO object.",
+    fixed = TRUE
+  )
+})
+
+test_that("filter_reset() changes valid back to TRUE ", {
+  test_ato <- example_ato
+
+  test_ato@ani$valid <- c(rep(FALSE, 40), rep(TRUE, 20))
+
+  expect_equal(
+    filter_reset(
+      object = test_ato
+    ),
+    example_ato
+  )
+})
+# ----- end test test for filter_reset() ------
