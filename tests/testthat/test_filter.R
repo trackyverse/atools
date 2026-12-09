@@ -352,6 +352,20 @@ test_that(".apply_filter() returns message for @tag when exclude = FALSE and not
 })
 # ----- end test test for .apply_filter() ------
 # ----- start test test for filter_ping_dev() ------
+
+test_that("filter_ping_dev() to message when @det not present", {
+  x <- init_ato(
+    ani = get_ani(example_ato)[1:10, ]
+  )
+
+  expect_message(
+    filter_ping_dev(x, bands = c(1:10), grace = 1),
+    "M: No detections to filter.",
+    fixed = TRUE
+  )
+})
+
+
 # ----- end test test for filter_ping_dev() ------
 # ----- start test test for filter_targeted() ------
 
