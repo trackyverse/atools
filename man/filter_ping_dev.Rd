@@ -2,7 +2,7 @@
 % Please edit documentation in R/filter_functions.R
 \name{filter_ping_dev}
 \alias{filter_ping_dev}
-\title{wrapper to filter detections by ping deviation bands}
+\title{Wrapper to filter detections by ping deviation bands}
 \usage{
 filter_ping_dev(object, bands, grace, hard = FALSE)
 }
@@ -22,5 +22,5 @@ performance when handling very large datasets).}
 the updated ATO
 }
 \description{
-wrapper to filter detections by ping deviation bands
+Wrapper to filter detections by ping deviation bands
 }

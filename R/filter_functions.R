@@ -277,7 +277,7 @@ create_filter_vec <- function(
   return(object)
 }
 
-#' wrapper to filter detections by ping deviation bands
+#' Wrapper to filter detections by ping deviation bands
 #'
 #' @inheritParams filter
 #' @param bands a vector of deviation bands to filter
@@ -292,7 +292,7 @@ filter_ping_dev <- function(object, bands, grace, hard = FALSE) {
   on.exit(options(ATO_match_immediate = old_match_immediate))
 
   band_list <- lapply(bands, function(i) c(i - grace, i + grace))
-  if (!has(object, "det")) {
+  if (!ATO::has(object, "det")) {
     message("M: No detections to filter.")
   } else {
     options(ATO_mach_immediate = FALSE)
@@ -341,7 +341,7 @@ filter_ping_dev <- function(object, bands, grace, hard = FALSE) {
 #' @export
 #'
 filter_targeted <- function(object, hard = FALSE) {
-  if (!has(object, "tag") & !has(object, "dep")) {
+  if (!ATO::has(object, "tag") & !ATO::has(object, "dep")) {
     stop(
       "Both the tag and the dep slotes are empty. Can't filter.",
       call. = FALSE
@@ -349,13 +349,13 @@ filter_targeted <- function(object, hard = FALSE) {
   }
   targets <- c(object@tag$transmitter, object@dep$transmitter)
 
-  if (has(object, "det")) {
+  if (ATO::has(object, "det")) {
     object <- filter(object, "det", transmitter = targets, hard = hard)
   } else {
     message("M: No detections to filter.")
   }
 
-  if (has(object, "obs")) {
+  if (ATO::has(object, "obs")) {
     object <- filter(object, "obs", transmitter = targets, hard = hard)
   } else {
     message("M: No observations to filter.")
@@ -379,7 +379,7 @@ filter_datetime <- function(
   to = "3000-01-01",
   hard = FALSE
 ) {
-  if (has(object, "det")) {
+  if (ATO::has(object, "det")) {
     tz <- attributes(object@det$datetime)$tzone
     if (is(from, "character")) {
       from <- as.POSIXct(from, tz = tz)
@@ -392,7 +392,7 @@ filter_datetime <- function(
     message("M: No detections to filter.")
   }
 
-  if (has(object, "obs")) {
+  if (ATO::has(object, "obs")) {
     tz <- attributes(object@obs$datetime)$tzone
     if (is(from, "character")) {
       from <- as.POSIXct(from, tz = tz)
@@ -417,12 +417,12 @@ filter_datetime <- function(
 #' @export
 #'
 filter_reset <- function(object, s) {
-  is_ato(object)
+  ATO::is_ato(object)
   if (missing(s)) {
-    s <- c("det", "dep", "tag", "ani", "obs=")
+    s <- c("det", "dep", "tag", "ani", "obs")
   }
   for (i in s) {
-    if (has(object, i)) {
+    if (ATO::has(object, i)) {
       slot(object, i)$valid <- TRUE
     }
   }
