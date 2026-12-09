@@ -68,7 +68,7 @@ exclude_orphan_dets <- function(object, hard = FALSE) {
   ATO::is_ato(object)
   ATO::has(object, "det", error = TRUE)
 
-  object <- exclude(object, "det", dep_match = NA, hard = hard)
+  object <- exclude(object, "det", dep_match = NA_integer_, hard = hard)
 
   return(object)
 }
