@@ -15,6 +15,13 @@
 #'
 #' @return the updated ATO
 #'
+#' @examples
+#'
+#'filter_ani <- filter(
+#'   object = example_ato,
+#'   slot = "ani",
+#'   animal = c("4450", "4451")
+#' )
 #' @export
 #'
 filter <- function(
@@ -228,7 +235,7 @@ create_filter_vec <- function(
         " ",
         longslot,
         " (",
-        .dyn_round(new_total / old_total * 100),
+        .dyn_round(new_total / old_total * 100, max = 2),
         "%)."
       )
       # using set is an easy way to trigger the match checks again
@@ -262,7 +269,7 @@ create_filter_vec <- function(
         " ",
         longslot,
         " (",
-        .dyn_round(new_total / old_total * 100),
+        .dyn_round(new_total / old_total * 100, max = 2),
         ifelse(exclude, "%) invalid.", "%) remain valid.")
       )
     }

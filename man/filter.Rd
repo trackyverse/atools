@@ -36,3 +36,11 @@ the updated ATO
 \description{
 Filter rows from an ATO slot
 }
+\examples{
+
+filter_ani <- filter(
+  object = example_ato,
+  slot = "ani",
+  animal = c("4450", "4451")
+)
+}
