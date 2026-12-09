@@ -33,18 +33,29 @@ test_that("filter() errors properly when no filtering applied", {
   )
 })
 
-# test_that("filter() properly filters", {
-#   expect_error(
-#     filter(
-#       object = example_ato,
-#       slot = "ani",
-#       checks = list(
-#         animal = c("4532", "45323")
-#       )
-#     ),
+test_that("filter() properly filters", {
+  expect_message(
+    filter(
+      object = example_ato,
+      slot = "ani",
+      animal = c("4450", "4451")
+    ),
+    "M: 2 animals (3.33%) remain valid.",
+    fixed = TRUE
+  )
+  ani_fv <- filter(
+    object = example_ato,
+    slot = "ani",
+    animal = c("4450", "4451")
+  )
+  example_ato@ani$valid <- c(TRUE, TRUE, rep(FALSE, 58))
+  example_ato@ani$n_tag <- c(1, 1, rep(0, 58))
 
-#   )
-# })
+  expect_equal(
+    ani_fv@ani,
+    example_ato@ani,
+  )
+})
 # ----- end test for filter() -----
 # ----- start test for create_filter_vec() ------
 
@@ -190,23 +201,152 @@ test_that(".apply_filter() applies filter and provides message when exclude = TR
     fixed = TRUE
   )
 })
-test_that(".apply_filter() applies filter and provides message when exclude = FALSE", {
-  tv <- create_filter_vec(
-    example_ato,
-    slot = "ani",
-    checks = list(
-      n_det = c(32, 54)
+test_that(".apply_filter() returns message stating no match when filter_vec is FALSE and 
+exclude is TRUE", {
+  expect_message(
+    .apply_filter(
+      object = example_ato,
+      filter_vec = rep(FALSE, 60),
+      exclude = TRUE,
+      slot = "ani"
+    ),
+    "M: No animals match the exclusion criteria.",
+    fixed = TRUE
+  )
+})
+
+test_that(".apply_filter() returns message stating no match when filter_vec is FALSE and 
+exclude is FALSE", {
+  expect_message(
+    .apply_filter(
+      object = example_ato,
+      filter_vec = rep(TRUE, 60),
+      exclude = FALSE,
+      slot = "ani"
+    ),
+    "M: All animals match the filtering criteria.",
+    fixed = TRUE
+  )
+})
+
+test_that(".apply_filter() returns message for @ani when all removed", {
+  expect_message(
+    .apply_filter(
+      object = example_ato,
+      filter_vec = rep(TRUE, 60),
+      exclude = TRUE,
+      slot = "ani",
+      hard = TRUE
+    ),
+    "M: Removed 60 animals (100%).",
+    fixed = TRUE
+  )
+})
+test_that(".apply_filter() returns message for @ani when exclude = FALSE and not all present and hard = TRUE", {
+  test_ato <- init_ato(
+    ani = get_ani(example_ato)
+  )
+  expect_message(
+    .apply_filter(
+      object = test_ato,
+      filter_vec = c(rep(TRUE, 40), rep(FALSE, 20)),
+      exclude = FALSE,
+      slot = "ani",
+      hard = TRUE
+    ),
+    "M: Subset 40 animals (66.67%).",
+    fixed = TRUE
+  )
+})
+test_that(".apply_filter() returns message for @dep when exclude = FALSE and not all present and hard = TRUE", {
+  test_ato <- init_ato(
+    dep = get_dep(example_ato)
+  )
+  expect_message(
+    .apply_filter(
+      object = test_ato,
+      filter_vec = c(rep(TRUE, 11), rep(FALSE, 11)),
+      exclude = FALSE,
+      slot = "dep",
+      hard = TRUE
+    ),
+    "M: Subset 11 deployments (64.71%).",
+    fixed = TRUE
+  )
+})
+
+test_that(".apply_filter() returns message for @det when exclude = FALSE and not all present and hard = TRUE", {
+  test_ato <- init_ato(
+    det = get_det(example_ato)[1:10, ]
+  )
+  expect_message(
+    .apply_filter(
+      object = test_ato,
+      filter_vec = c(rep(TRUE, 5), rep(FALSE, 5)),
+      exclude = FALSE,
+      slot = "det",
+      hard = TRUE
+    ),
+    "M: Subset 5 detections (50%).",
+    fixed = TRUE
+  )
+})
+test_that(".apply_filter() returns message for @tag when exclude = FALSE and not all present and hard = TRUE", {
+  test_ato <- init_ato(
+    tag = get_tag(example_ato)[1:10, ]
+  )
+  expect_message(
+    .apply_filter(
+      object = test_ato,
+      filter_vec = c(rep(TRUE, 5), rep(FALSE, 5)),
+      exclude = FALSE,
+      slot = "tag",
+      hard = TRUE
+    ),
+    "M: Subset 5 tags (50%).",
+    fixed = TRUE
+  )
+})
+test_that(".apply_filter() returns message for @obs when exclude = FALSE and not all present and hard = TRUE", {
+  test_ato <- init_ato(
+    obs = make_obs(
+      datetime = c(
+        rep(as.POSIXct("2026-12-07 12:00:00", tz = "Europe/Copenhagen"), 8)
+      ),
+      transmitter = tag(example_ato)$transmitter[1:4],
+      animal = ani(example_ato)$animal[1:4],
+      terminal = c(rep(FALSE, 8)),
+      ani_match = c(rep(1, 4), 2, 3, 4, 5),
+      tz = "Europe/Copenhagen"
     )
   )
 
   expect_message(
     .apply_filter(
-      object = example_ato,
-      filter_vec = tv,
+      object = test_ato,
+      filter_vec = c(rep(TRUE, 2), rep(FALSE, 6)),
       exclude = FALSE,
-      slot = "ani"
+      slot = "obs",
+      hard = TRUE
     ),
-    "M: 3 animals (5%) remain valid.",
+    "M: Subset 2 observations (25%).",
+    fixed = TRUE
+  )
+})
+
+test_that(".apply_filter() returns message for @tag when exclude = FALSE and not all present and hard = FALSE", {
+  test_ato <- init_ato(
+    tag = get_tag(example_ato)[1:10, ]
+  )
+  expect_message(
+    .apply_filter(
+      object = test_ato,
+      filter_vec = c(rep(TRUE, 5), rep(FALSE, 5)),
+      exclude = FALSE,
+      slot = "tag",
+      hard = FALSE
+    ),
+    "M: 5 tags (50%) remain valid.",
     fixed = TRUE
   )
 })
