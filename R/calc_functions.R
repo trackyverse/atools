@@ -43,7 +43,7 @@ calc_det_interval <- function(object) {
       tag$time_diff[1] <- tag$time_diff[2]
 
       # make ping rate
-      ping_rate <- NA
+      ping_rate <- NA_real_
 
       # create true false vec if transmitter in det exists in @tag slot
       # and @deploy slot...this results in
@@ -52,12 +52,19 @@ calc_det_interval <- function(object) {
       # add ping_rate based on index of tag_link so where does this match...
       # since this is splitting det by rec, then tag, the index should
       # be throughout
-      if (any(tag_link)) {
-        ping_rate <- object@tag$ping_rate[tag_link]
+
+      if (any(!is.na(object@tag$ping_rate[tag_link]))) {
+        ping_rate <- na.omit(object@tag$ping[tag_link])[1]
       }
-      if (any(dep_link)) {
-        ping_rate <- object@dep$transmitter_ping_rate[dep_link]
+      if (any(!is.na(object@dep$transmitter_ping_rate[dep_link]))) {
+        ping_rate <- na.omit(object@dep$transmitter_ping_rate[dep])[1]
       }
+      # if (any(tag_link)) {
+      #   ping_rate <- object@tag$ping_rate[tag_link]
+      # }
+      # if (any(dep_link)) {
+      #   ping_rate <- object@dep$transmitter_ping_rate[dep_link]
+      # }
       # when Ping rate is not NA and time diff
       if (!is.na(ping_rate)) {
         tag$ping_dev <- tag$time_diff %% ping_rate

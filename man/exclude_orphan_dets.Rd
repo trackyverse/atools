@@ -20,3 +20,13 @@ the updated ATO
 \description{
 Wrapper to exclude detections that to not match the deployments
 }
+\examples{
+test_ato <- ATO::init_ato(
+             ani = ATO::ani(example_ato)[1:4, ],
+             det = ATO::det(example_ato)[1000:1010, ],
+             dep = ATO::dep(example_ato)[1, ]
+            )
+
+excluded <- exclude_orphan_dets(test_ato)
+
+}

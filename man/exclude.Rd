@@ -37,3 +37,9 @@ the updated ATO
 \description{
 If exclusion parameters are not provided, removes the entire slot.
 }
+\examples{
+test_ato <- exclude(example_ato, "ani",
+                    animal = c("4450", "4451"),
+                    silent = TRUE)
+
+}

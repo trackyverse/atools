@@ -5,6 +5,10 @@
 #'
 #' @return the rounded value
 #'
+#' @examples
+#'
+#' dig <- atools:::.dyn_round(5.3223)
+#'
 #' @keywords internal
 #'
 .dyn_round <- function(value, max = 10) {

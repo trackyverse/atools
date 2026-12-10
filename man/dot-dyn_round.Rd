@@ -17,4 +17,9 @@ the rounded value
 \description{
 Round value to a reasonable number of decimal places
 }
+\examples{
+
+dig <- atools:::.dyn_round(5.3223)
+
+}
 \keyword{internal}
